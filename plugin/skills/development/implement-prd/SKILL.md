@@ -15,6 +15,7 @@ Implement phases from a markdown plan in order. Each phase is built with `test-d
    - Require a markdown plan file path.
    - If a phase identifier is provided, start there.
    - Otherwise continue from the most recent completed phase, or the first phase if none is complete.
+   - Follow `git-strategy` before any work: check the current branch, and if it is the default branch, fetch and create a `<type>/<plan-name>` branch off the latest default branch. Never implement or commit a phase on the default branch.
 
 2. Locate the phase.
    - Find the requested phase or the next incomplete one.
@@ -41,6 +42,7 @@ Implement phases from a markdown plan in order. Each phase is built with `test-d
 
 7. Commit the phase.
    - Commit only when every acceptance criterion is validated, checked off, and reviewed.
+   - Follow `git-strategy` for the branch check, staging, and Conventional Commit format. Confirm the current branch is not the default branch immediately before each commit.
    - The commit must pass the `quality-gates` hook. Fix failures rather than bypassing it.
    - Include the plan name and phase identifier in the commit message.
    - Do not begin work on a later phase until the current one is committed.
@@ -53,4 +55,5 @@ Implement phases from a markdown plan in order. Each phase is built with `test-d
 ## Rules
 
 - A phase is not complete until all acceptance criteria are checked off and committed.
+- Never commit a phase on the default branch. If the current branch is the default branch, create a branch per `git-strategy` first.
 - Keep plan updates concise and aligned to the existing plan format.
